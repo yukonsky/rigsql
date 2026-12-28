@@ -39,10 +39,7 @@ impl RuleCP02 {
                 return true;
             }
         }
-        if !t.token.text.is_ascii() {
-            return true;
-        }
-        false
+        !t.token.text.is_ascii()
     }
 
     fn eval_consistent(&self, ctx: &RuleContext) -> Vec<LintViolation> {
